@@ -153,7 +153,7 @@ LFG_OPT.Register("applicant_tooltips",nil,function(_,entry,profile)
 	if profile.rio_disable then
 		return
 	end
-	local activity_infotb = C_LFGList.GetActivityInfoTable(entry.activityID)
+	local activity_infotb = C_LFGList.GetActivityInfoTable(LFG.getActivityIDFromInfo(entry))
 	local shortName, categoryID, groupID = activity_infotb.shortName,activity_infotb.categoryID,activity_infotb.groupFinderActivityGroupID
 	if categoryID ~= 2 and categoryID ~= 3 then
 		return

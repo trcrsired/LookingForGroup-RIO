@@ -1,5 +1,16 @@
 local RIO = LibStub:GetLibrary("LibRaiderIO")
+local LFG = LibStub("AceAddon-3.0"):GetAddon("LookingForGroup")
 local LFG_OPT = LibStub("AceAddon-3.0"):GetAddon("LookingForGroup_Options")
+
+local function get_activity_id(info)
+	if LFG and LFG.getActivityIDFromInfo then
+		return LFG.getActivityIDFromInfo(info)
+	end
+	if info == nil then
+		return nil
+	end
+	return (info.activityIDs and info.activityIDs[1]) or info.activityID
+end
 
 local function playerkilledboss(bossindex,activityID,groupID,name,server)
 	if groupID == nil then
@@ -110,14 +121,14 @@ local function check_rio_progress(playername, activityID, progressdata)
 end
 
 LFG_OPT.RegisterSimpleFilterExpensive("find",function(info,profile,progressdata)
-	return check_rio_progress(info.leaderName,info.activityID,progressdata)
+	return check_rio_progress(info.leaderName,get_activity_id(info),progressdata)
 end,function(profile)
 	return get_rio_progress(profile.a)
 end)
 
 LFG_OPT.RegisterSimpleApplicantFilter("s",function(applicantID,i,profile,progressdata,entryinfo)
 	local playername = C_LFGList.GetApplicantMemberInfo(applicantID,i)
-	return check_rio_progress(playername,entryinfo.activityID,progressdata)
+	return check_rio_progress(playername,get_activity_id(entryinfo),progressdata)
 end,function(profile)
 	return get_rio_progress(profile.s)
 end)
